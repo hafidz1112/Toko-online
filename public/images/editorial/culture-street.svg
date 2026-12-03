@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" fill="none">
+  <defs>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="960" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D7D4CC"/>
+      <stop offset="55%" stop-color="#B5B1A7"/>
+      <stop offset="100%" stop-color="#6B6860"/>
+    </linearGradient>
+    <linearGradient id="concreteStep" x1="0" y1="360" x2="960" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8C8980"/>
+      <stop offset="100%" stop-color="#3F3E3A"/>
+    </linearGradient>
+    <radialGradient id="spotLight" cx="56%" cy="34%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#141414" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="640" fill="url(#wallGrad)"/>
+  <!-- Architectural concrete backdrop lines -->
+  <path d="M0 180H960M0 360H960M320 0V360M640 0V360" stroke="#9B988F" stroke-width="1.5" opacity="0.45"/>
+  <!-- Concrete plinth & steps -->
+  <rect x="0" y="390" width="960" height="90" fill="#7D7A72"/>
+  <rect x="0" y="480" width="960" height="160" fill="url(#concreteStep)"/>
+  <line x1="0" y1="390" x2="960" y2="390" stroke="#E7E5DE" stroke-width="2" opacity="0.5"/>
+  <line x1="0" y1="480" x2="960" y2="480" stroke="#27272A" stroke-width="2" opacity="0.4"/>
+  <!-- Seated streetwear silhouette -->
+  <path d="M365 215C385 155 435 125 495 135C555 145 592 188 600 250L622 395H338Z" fill="#18181B"/>
+  <!-- Cap & head silhouette -->
+  <circle cx="486" cy="108" r="44" fill="#1E1E22"/>
+  <path d="M442 96C452 64 495 54 526 74L565 92L446 102Z" fill="#111113"/>
+  <!-- Legs & relaxed trousers -->
+  <path d="M350 385L430 330L515 470L455 520Z" fill="#232327"/>
+  <path d="M470 365L575 340L640 485L575 530Z" fill="#1A1A1D"/>
+  <!-- Crisp black & white sneakers in foreground -->
+  <g transform="translate(360, 448) rotate(-8)">
+    <path d="M12 68C24 40 62 18 96 14L134 32C168 48 212 52 246 66C260 74 260 92 244 98H18C6 98 4 82 12 68Z" fill="#F4F3EE" stroke="#18181A" stroke-width="3"/>
+    <path d="M20 74C52 50 96 42 138 56L106 88H14Z" fill="#18181A"/>
+    <path d="M8 88H254C252 102 238 110 214 110H24C10 110 4 100 8 88Z" fill="#FFFFFF" stroke="#18181A" stroke-width="2.5"/>
+  </g>
+  <g transform="translate(500, 472) rotate(4)">
+    <path d="M12 68C24 40 62 18 96 14L134 32C168 48 212 52 246 66C260 74 260 92 244 98H18C6 98 4 82 12 68Z" fill="#F4F3EE" stroke="#18181A" stroke-width="3"/>
+    <path d="M20 74C52 50 96 42 138 56L106 88H14Z" fill="#18181A"/>
+    <path d="M8 88H254C252 102 238 110 214 110H24C10 100 4 100 8 88Z" fill="#FFFFFF" stroke="#18181A" stroke-width="2.5"/>
+  </g>
+  <rect width="960" height="640" fill="url(#spotLight)"/>
+</svg>

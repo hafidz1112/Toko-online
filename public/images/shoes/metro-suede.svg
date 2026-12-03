@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <radialGradient id="shadow4" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#141414" stop-opacity="0.24"/>
+      <stop offset="70%" stop-color="#141414" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#141414" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="326" cy="346" rx="216" ry="23" fill="url(#shadow4)"/>
+  <!-- Chunky dad/lifestyle sneaker silhouette (New Balance 9060 style) -->
+  <path d="M120 264C138 220 184 180 236 156C258 146 284 162 322 184C370 210 438 214 514 240C540 250 550 272 540 292C530 310 496 318 450 318H154C120 318 106 298 120 264Z" fill="#E6E3DC" stroke="#C5C2B8" stroke-width="2"/>
+  <!-- Layered suede panels -->
+  <path d="M132 272C176 238 232 222 292 220C356 218 424 238 524 268C524 294 494 310 446 312H150C126 312 118 294 132 272Z" fill="#B8B2A6"/>
+  <path d="M196 196C232 178 274 180 312 202L284 252C244 240 208 242 172 260Z" fill="#D5D0C5"/>
+  <!-- Bold N/S side emblem -->
+  <path d="M262 214H284L304 264H282Z" fill="#1F2024"/>
+  <path d="M294 214H316L296 264H274Z" fill="#52525B"/>
+  <!-- Laces -->
+  <path d="M240 164L280 196M266 156L306 188M292 164L328 192" stroke="#18181A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M242 164L280 196M268 156L306 188M294 164L328 192" stroke="#F8F7F4" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Sculpted chunky dual-pod midsole -->
+  <path d="M114 290C190 304 318 308 426 298C486 292 528 282 546 274C552 294 534 318 490 324C402 336 238 336 136 322C112 318 104 304 114 290Z" fill="#F6F5F0" stroke="#C9C6BD" stroke-width="2"/>
+  <ellipse cx="206" cy="312" rx="46" ry="12" fill="#E3E0D8" stroke="#C5C2B8" stroke-width="1.5"/>
+  <ellipse cx="348" cy="314" rx="54" ry="11" fill="#E3E0D8" stroke="#C5C2B8" stroke-width="1.5"/>
+  <path d="M138 322C242 336 402 336 502 324L486 336C386 346 234 346 148 334Z" fill="#18181A"/>
+</svg>

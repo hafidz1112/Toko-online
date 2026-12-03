@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <radialGradient id="shadow5" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#141414" stop-opacity="0.28"/>
+      <stop offset="70%" stop-color="#141414" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#141414" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="326" cy="348" rx="220" ry="25" fill="url(#shadow5)"/>
+  <!-- High-top basketball sneaker (mocha / obsidian / cream) -->
+  <path d="M132 272C142 214 166 138 214 114C240 100 270 124 302 154C352 198 430 206 516 234C542 243 552 266 544 288C534 308 502 316 454 316H158C124 316 122 298 132 272Z" fill="#F3F1EC" stroke="#C8C5BC" stroke-width="2"/>
+  <!-- High ankle & heel wrap -->
+  <path d="M148 192C162 146 184 118 214 112C236 110 256 126 276 148L244 218L178 264L134 276C136 246 142 216 148 192Z" fill="#5C4433"/>
+  <!-- Swoosh / dynamic side stroke -->
+  <path d="M188 268C252 262 322 230 398 198C354 242 278 282 184 282Z" fill="#18181A"/>
+  <!-- Toe wrap -->
+  <path d="M372 228C430 232 486 244 528 264C542 274 542 294 526 304H348Z" fill="#18181A"/>
+  <!-- Laces -->
+  <path d="M224 134L270 172M248 128L294 166M272 142L318 178M296 164L340 198" stroke="#18181A" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M226 134L270 172M250 128L294 166M274 142L318 178M298 164L340 198" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Cupsole -->
+  <path d="M126 294H542C538 314 514 324 474 326H152C126 326 118 310 126 294Z" fill="#FAF9F5" stroke="#CCC9C0" stroke-width="1.5"/>
+  <path d="M138 324H514L500 336H150Z" fill="#18181A"/>
+</svg>

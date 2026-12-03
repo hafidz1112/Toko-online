@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <radialGradient id="shadow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#141414" stop-opacity="0.26"/>
+      <stop offset="70%" stop-color="#141414" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#141414" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="meshBody" x1="140" y1="160" x2="520" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F6F2"/>
+      <stop offset="100%" stop-color="#D7D5CE"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="326" cy="346" rx="220" ry="24" fill="url(#shadow2)"/>
+  <!-- Sleek modern low-profile runner -->
+  <path d="M116 268C136 226 184 186 234 162C258 150 284 164 320 184C368 210 444 214 518 242C546 252 556 274 544 294C532 312 496 318 446 318H154C120 318 102 298 116 268Z" fill="url(#meshBody)" stroke="#C6C4BC" stroke-width="2"/>
+  <!-- Cobalt & charcoal side cage overlays -->
+  <path d="M132 276C174 246 228 228 286 222C344 216 408 238 486 262L450 296H140C128 296 122 288 132 276Z" fill="#252830"/>
+  <path d="M214 268C270 242 336 236 418 264" stroke="#3B82F6" stroke-width="10" stroke-linecap="round"/>
+  <path d="M192 200C224 182 262 184 298 202L272 238C236 228 206 234 176 250Z" fill="#E5E4DF" stroke="#B6B4AC" stroke-width="1.5"/>
+  <!-- Heel counter -->
+  <path d="M126 268C138 232 162 204 192 188L206 232L152 284C132 284 122 278 126 268Z" fill="#1D4ED8"/>
+  <!-- Laces -->
+  <path d="M244 168L282 198M268 162L306 192M292 168L328 196" stroke="#18181A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M246 168L282 198M270 162L306 192M294 168L328 196" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Sculpted foam midsole -->
+  <path d="M108 290C188 306 312 310 426 300C486 294 528 282 550 272C556 292 538 316 492 324C404 336 238 336 134 322C110 318 100 304 108 290Z" fill="#FFFFFF" stroke="#D1CFC8" stroke-width="2"/>
+  <path d="M138 320C244 334 402 334 504 322L488 334C386 344 234 344 148 332Z" fill="#18181A"/>
+</svg>

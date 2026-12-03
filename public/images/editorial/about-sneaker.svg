@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="bgAbout" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D5D2CA"/>
+      <stop offset="50%" stop-color="#ABA79E"/>
+      <stop offset="100%" stop-color="#302F2D"/>
+    </linearGradient>
+    <linearGradient id="panelLight" x1="120" y1="120" x2="540" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F4F0"/>
+      <stop offset="100%" stop-color="#C9C5BC"/>
+    </linearGradient>
+    <linearGradient id="panelDark" x1="200" y1="300" x2="720" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#272729"/>
+      <stop offset="100%" stop-color="#111113"/>
+    </linearGradient>
+    <pattern id="meshPattern" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.2" fill="#18181A" opacity="0.25"/>
+      <circle cx="12" cy="12" r="2.2" fill="#18181A" opacity="0.25"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="url(#bgAbout)"/>
+  <!-- Macro angled leather & suede panels -->
+  <path d="M-40 160L420 -40L640 360L180 620Z" fill="url(#panelLight)"/>
+  <path d="M220 260L620 40L840 440L440 680Z" fill="#9E9A90" opacity="0.55"/>
+  <!-- Mesh netting close-up -->
+  <path d="M120 210L410 70L540 310L250 450Z" fill="url(#meshPattern)"/>
+  <!-- Contrast double stitching -->
+  <path d="M-20 185L430 -15" stroke="#FAF9F5" stroke-width="3" stroke-dasharray="10 8" opacity="0.8"/>
+  <path d="M160 580L610 340" stroke="#FAF9F5" stroke-width="3" stroke-dasharray="10 8" opacity="0.6"/>
+  <!-- Dark sculpted sole & heel panel -->
+  <path d="M-40 540C160 440 420 340 840 240V840H-40Z" fill="url(#panelDark)"/>
+  <path d="M-40 575C190 475 450 375 840 285" stroke="#52525B" stroke-width="4"/>
+  <!-- Stylized geometric icon mark on suede -->
+  <g transform="translate(490, 210) rotate(-18)" opacity="0.72">
+    <circle cx="45" cy="45" r="42" stroke="#18181A" stroke-width="5"/>
+    <path d="M24 58L45 22L66 58M32 48H58" stroke="#18181A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Dramatic top-right shadow vignette -->
+  <rect width="800" height="800" fill="url(#bgAbout)" opacity="0.12"/>
+</svg>

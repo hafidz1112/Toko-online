@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <radialGradient id="shadow3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#141414" stop-opacity="0.25"/>
+      <stop offset="70%" stop-color="#141414" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#141414" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="326" cy="346" rx="216" ry="23" fill="url(#shadow3)"/>
+  <!-- Clean classic court low-top -->
+  <path d="M130 264C144 224 182 186 230 164C252 154 276 168 314 188C362 212 436 218 512 244C538 252 548 272 538 292C528 310 498 316 452 316H156C124 316 116 296 130 264Z" fill="#FFFFFF" stroke="#CECCC4" stroke-width="2"/>
+  <!-- Suede T-toe overlay -->
+  <path d="M366 232C424 234 482 244 526 262C540 272 540 292 526 302H346Z" fill="#DDDAD1"/>
+  <!-- Side stripes / retro court detail -->
+  <path d="M214 218L244 282M242 212L272 282M270 212L300 282" stroke="#18181A" stroke-width="14" stroke-linecap="round"/>
+  <!-- Heel tab -->
+  <path d="M134 252C144 224 164 202 188 188L200 226L144 272Z" fill="#18181A"/>
+  <!-- Laces -->
+  <path d="M240 170L276 200M266 164L302 194M292 170L326 198" stroke="#A8A69E" stroke-width="6" stroke-linecap="round"/>
+  <path d="M242 170L276 200M268 164L302 194M294 170L326 198" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Gum / warm cream cupsole -->
+  <path d="M126 290H540C536 312 514 324 472 326H152C126 326 118 310 126 290Z" fill="#C9A87C" stroke="#B08D61" stroke-width="1.5"/>
+  <path d="M134 290H536V302H128Z" fill="#F4F3EE" opacity="0.65"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" fill="none">
+  <defs>
+    <linearGradient id="darkBg" x1="0" y1="0" x2="1200" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E0E10"/>
+      <stop offset="45%" stop-color="#141417"/>
+      <stop offset="100%" stop-color="#222226"/>
+    </linearGradient>
+    <radialGradient id="crimsonGlow" cx="74%" cy="52%" r="42%">
+      <stop offset="0%" stop-color="#DC2626" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0E0E10" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="480" fill="url(#darkBg)"/>
+  <!-- Stepped dark architectural stairs on the right -->
+  <path d="M460 480L560 390H1200V480Z" fill="#19191D"/>
+  <path d="M580 390L670 300H1200V390Z" fill="#1E1E23"/>
+  <path d="M700 300L790 210H1200V300Z" fill="#232329"/>
+  <rect width="1200" height="480" fill="url(#crimsonGlow)"/>
+  <!-- Stealth black/grey/crimson limited drop sneaker -->
+  <g transform="translate(560, 48) scale(1.06)">
+    <ellipse cx="320" cy="346" rx="220" ry="22" fill="#000000" opacity="0.72"/>
+    <path d="M138 282C144 242 152 162 178 118C194 92 222 86 244 102C264 116 286 146 318 174C358 206 424 214 494 236C528 247 544 268 538 292C532 312 504 322 458 324H162C136 324 132 304 138 282Z" fill="#1A1A1E" stroke="#3F3F46" stroke-width="2"/>
+    <path d="M242 196C262 184 294 188 320 206C334 216 334 242 314 252L252 252C236 250 228 210 242 196Z" fill="#27272A" stroke="#52525B" stroke-width="2"/>
+    <path d="M254 202L248 244M272 200L266 246M290 202L284 246M308 208L302 246M244 218H320M246 234H318" stroke="#111113" stroke-width="2"/>
+    <path d="M358 232C412 232 478 242 526 262C540 272 542 292 528 304H342L358 232Z" fill="#2A2A30"/>
+    <path d="M248 118L298 154M264 138L314 174M282 158L334 192M302 178L352 210" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+    <!-- White + Crimson midsole contrast -->
+    <path d="M132 292C210 302 380 304 538 286C544 302 536 320 502 326C410 338 228 338 144 324C126 320 124 306 132 292Z" fill="#E4E4E7"/>
+    <path d="M140 322C236 334 404 334 518 320C510 332 486 338 446 340H168C148 340 138 332 140 322Z" fill="#DC2626"/>
+  </g>
+</svg>

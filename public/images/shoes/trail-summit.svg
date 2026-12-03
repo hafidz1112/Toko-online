@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <radialGradient id="shadow6" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#141414" stop-opacity="0.28"/>
+      <stop offset="70%" stop-color="#141414" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#141414" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="326" cy="348" rx="220" ry="24" fill="url(#shadow6)"/>
+  <!-- Rugged all-black / olive-slate trail runner -->
+  <path d="M122 266C140 224 190 182 244 154C266 142 290 158 328 180C374 206 440 208 516 234C542 243 552 264 544 286C534 306 502 314 454 314H158C122 314 108 296 122 266Z" fill="#232528" stroke="#141416" stroke-width="2"/>
+  <!-- Ripstop & protective mudguard -->
+  <path d="M128 276C174 244 232 228 296 226C364 224 440 242 540 268C536 294 504 310 452 312H154C126 312 116 296 128 276Z" fill="#3B4239"/>
+  <!-- Technical lacing & speed cage -->
+  <path d="M222 198L286 266M258 188L322 264M294 186L358 264" stroke="#6B7268" stroke-width="5" stroke-linecap="round"/>
+  <path d="M236 164L276 196M262 154L302 186M288 162L326 192" stroke="#D4D4D8" stroke-width="5" stroke-linecap="round"/>
+  <!-- Chunky trail midsole + aggressive lugs -->
+  <path d="M116 292H546L534 316L508 310L484 322L456 310L428 322L398 310L368 322L338 310L308 322L278 310L248 322L218 310L188 322L158 310L130 318Z" fill="#141416"/>
+  <path d="M122 288C210 302 390 302 540 284V298C392 314 210 314 118 300Z" fill="#52525B"/>
+</svg>

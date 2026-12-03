@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <radialGradient id="shadow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#141414" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#141414" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#141414" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="upperWhite" x1="180" y1="80" x2="480" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F2F1ED"/>
+      <stop offset="100%" stop-color="#DCDAD3"/>
+    </linearGradient>
+    <linearGradient id="soleGrad" x1="140" y1="290" x2="520" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F4F0"/>
+      <stop offset="100%" stop-color="#D5D3CC"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="328" cy="348" rx="225" ry="26" fill="url(#shadow1)"/>
+  <!-- Midtop silhouette inspired by iconic retro basketball/runner -->
+  <path d="M138 282C144 242 152 162 178 118C194 92 222 86 244 102C264 116 286 146 318 174C358 206 424 214 494 236C528 247 544 268 538 292C532 312 504 322 458 324H162C136 324 132 304 138 282Z" fill="url(#upperWhite)" stroke="#C8C6BF" stroke-width="2"/>
+  <!-- Heel & collar black wrap -->
+  <path d="M156 174C166 138 182 110 202 98C222 92 246 106 270 132L242 198L178 242L144 256C146 226 150 198 156 174Z" fill="#18181A"/>
+  <!-- Midfoot black overlay -->
+  <path d="M142 268C164 238 214 212 268 202C302 196 340 218 378 244L334 294H146C136 290 134 280 142 268Z" fill="#202024"/>
+  <!-- Side mesh/cage panel -->
+  <path d="M242 196C262 184 294 188 320 206C334 216 334 242 314 252L252 252C236 250 228 210 242 196Z" fill="#E6E4DE" stroke="#B6B4AC" stroke-width="2"/>
+  <path d="M254 202L248 244M272 200L266 246M290 202L284 246M308 208L302 246M244 218H320M246 234H318" stroke="#9B9990" stroke-width="1.5"/>
+  <!-- Toe box grey suede mudguard -->
+  <path d="M358 232C412 232 478 242 526 262C540 272 542 292 528 304H342L358 232Z" fill="#CFCBC2"/>
+  <path d="M372 240C424 240 478 250 518 268" stroke="#F8F7F4" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  <!-- Lace straps & eyelets -->
+  <path d="M248 118L298 154M264 138L314 174M282 158L334 192M302 178L352 210" stroke="#18181A" stroke-width="7" stroke-linecap="round"/>
+  <path d="M250 118L298 154M266 138L314 174M284 158L334 192M304 178L352 210" stroke="#F4F3EF" stroke-width="3" stroke-linecap="round"/>
+  <!-- Wing support -->
+  <path d="M214 148L244 218L228 228L194 158Z" fill="#18181A" stroke="#3F3F46" stroke-width="1.5"/>
+  <!-- Midsole -->
+  <path d="M132 292C210 302 380 304 538 286C544 302 536 320 502 326C410 338 228 338 144 324C126 320 124 306 132 292Z" fill="url(#soleGrad)" stroke="#BDBBB3" stroke-width="1.5"/>
+  <!-- Air bubble window -->
+  <rect x="174" y="302" width="44" height="14" rx="7" fill="#27272A"/>
+  <rect x="180" y="306" width="32" height="6" rx="3" fill="#52525B"/>
+  <!-- Dark outsole -->
+  <path d="M140 322C236 334 404 334 518 320C510 332 486 338 446 340H168C148 340 138 332 140 322Z" fill="#18181A"/>
+</svg>
