@@ -1,0 +1,14 @@
+target/
+node_modules/
+public/build/
+public/hot
+bootstrap/ssr/
+storage/app/*.sqlite*
+storage/logs/*.log
+.env
+.env.*
+!.env.example
+.git/
+.github/
+.agents/
+tests/
