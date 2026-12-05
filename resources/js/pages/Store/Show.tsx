@@ -47,7 +47,7 @@ export default function Show({ shoe, relatedShoes }: Props) {
 
                 <div className="grid gap-10 lg:grid-cols-12">
                     <div className="lg:col-span-7">
-                        <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-3xl bg-[#ECEAE4] p-8 sm:p-12">
+                        <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-black/8 bg-[#ECEAE4] p-8 sm:p-12">
                             <img
                                 src={shoe.image_url || '/images/shoes/hero-runner.svg'}
                                 alt={shoe.name}
@@ -62,7 +62,7 @@ export default function Show({ shoe, relatedShoes }: Props) {
                     </div>
 
                     <div className="lg:col-span-5">
-                        <div className="rounded-3xl border border-black/8 bg-white p-6 sm:p-8">
+                        <div className="rounded-2xl border border-black/8 bg-white p-6 sm:p-8">
                             <div className="flex items-center justify-between gap-3">
                                 <span className="text-[11px] font-bold tracking-[0.2em] text-[#7D7B74] uppercase">
                                     {shoe.brand}
@@ -72,7 +72,7 @@ export default function Show({ shoe, relatedShoes }: Props) {
                                 </span>
                             </div>
 
-                            <h1 className="font-display mt-2 text-3xl leading-[0.95] font-extrabold text-[#141414] uppercase sm:text-4xl">
+                            <h1 className="mt-2 text-2xl leading-tight font-bold tracking-tight text-[#141414] sm:text-3xl">
                                 {shoe.name}
                             </h1>
 
@@ -150,7 +150,7 @@ export default function Show({ shoe, relatedShoes }: Props) {
                                 <button
                                     type="submit"
                                     disabled={processing || shoe.stock <= 0}
-                                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#141414] px-5 py-3.5 text-xs font-bold tracking-wide text-white uppercase transition hover:bg-black/85 disabled:cursor-not-allowed disabled:bg-black/25"
+                                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#141414] px-5 py-3 text-sm font-semibold text-white transition hover:bg-black/85 disabled:cursor-not-allowed disabled:bg-black/25"
                                 >
                                     <span>
                                         {shoe.stock <= 0
@@ -167,27 +167,33 @@ export default function Show({ shoe, relatedShoes }: Props) {
                 </div>
 
                 {relatedShoes.length > 0 && (
-                    <section className="mt-16">
-                        <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#141414] uppercase sm:text-3xl">
-                            SEPATU SERUPA LAINNYA
-                        </h2>
-                        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    <section className="mt-14">
+                        <h2 className="text-xl font-bold tracking-tight text-[#141414]">Sepatu Serupa Lainnya</h2>
+                        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                             {relatedShoes.map((item) => (
-                                <Link key={item.id} href={`/shoes/${item.slug}`} className="group block">
-                                    <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-[#ECEAE4] p-4 transition group-hover:bg-[#E4E1D9]">
+                                <Link
+                                    key={item.id}
+                                    href={`/shoes/${item.slug}`}
+                                    className="group block rounded-2xl border border-black/8 bg-white p-3 transition hover:border-black/20"
+                                >
+                                    <div className="aspect-[4/3] overflow-hidden rounded-xl bg-[#ECEAE4] p-4">
                                         <img
                                             src={item.image_url || '/images/shoes/hero-runner.svg'}
                                             alt={item.name}
                                             className="size-full object-contain transition group-hover:scale-105"
                                         />
                                     </div>
-                                    <p className="mt-3 text-[11px] font-bold tracking-wider text-[#7D7B74] uppercase">
-                                        {item.brand}
-                                    </p>
-                                    <p className="mt-0.5 text-sm font-bold text-[#141414]">{item.name}</p>
-                                    <p className="mt-1 text-xs font-semibold text-[#52514D]">
-                                        {formatRupiah(item.price)}
-                                    </p>
+                                    <div className="px-1 pt-3 pb-1">
+                                        <p className="text-[11px] font-semibold tracking-wider text-[#6E6C65] uppercase">
+                                            {item.brand}
+                                        </p>
+                                        <p className="mt-0.5 line-clamp-1 text-sm font-semibold text-[#141414]">
+                                            {item.name}
+                                        </p>
+                                        <p className="mt-1 text-xs font-bold text-[#52514D]">
+                                            {formatRupiah(item.price)}
+                                        </p>
+                                    </div>
                                 </Link>
                             ))}
                         </div>

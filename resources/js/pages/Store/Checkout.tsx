@@ -18,9 +18,9 @@ export default function Checkout({ items, total }: Props) {
         <StoreLayout>
             <Head title="Checkout Pesanan — STRIDE." />
             <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-                <div className="mb-6 flex items-end justify-between border-b border-black/8 pb-4">
-                    <h1 className="font-display text-3xl font-extrabold text-[#141414] uppercase sm:text-4xl">
-                        CHECKOUT PENGIRIMAN
+                <div className="mb-6 flex items-end justify-between border-b border-black/10 pb-4">
+                    <h1 className="text-2xl font-bold tracking-tight text-[#141414] sm:text-3xl">
+                        Checkout Pengiriman
                     </h1>
                     <Link href="/cart" className="text-xs font-semibold text-[#52514D] hover:text-[#141414]">
                         ← Kembali ke Keranjang
@@ -29,7 +29,7 @@ export default function Checkout({ items, total }: Props) {
 
                 <div className="grid gap-8 lg:grid-cols-12">
                     <div className="lg:col-span-7">
-                        <div className="rounded-3xl border border-black/8 bg-white p-6 sm:p-8">
+                        <div className="rounded-2xl border border-black/8 bg-white p-6 sm:p-8">
                             <Form action="/checkout" method="post" className="space-y-4">
                                 {({ errors, processing }) => (
                                     <>
@@ -139,7 +139,7 @@ export default function Checkout({ items, total }: Props) {
                                         <button
                                             type="submit"
                                             disabled={processing}
-                                            className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#141414] px-5 py-3.5 text-xs font-bold tracking-wide text-white uppercase transition hover:bg-black/85 disabled:opacity-60"
+                                            className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#141414] px-5 py-3 text-sm font-semibold text-white transition hover:bg-black/85 disabled:opacity-60"
                                         >
                                             <span>{processing ? 'Membuat Pesanan...' : 'Buat Pesanan Sekarang'}</span>
                                             {!processing && <ArrowRightIcon className="size-3.5" />}
@@ -151,10 +151,8 @@ export default function Checkout({ items, total }: Props) {
                     </div>
 
                     <div className="lg:col-span-5">
-                        <div className="rounded-3xl border border-black/8 bg-white p-6">
-                            <h2 className="font-display text-xl font-extrabold text-[#141414] uppercase">
-                                Ringkasan Pesanan
-                            </h2>
+                        <div className="rounded-2xl border border-black/8 bg-white p-6">
+                            <h2 className="text-base font-bold text-[#141414]">Ringkasan Pesanan</h2>
                             <div className="mt-4 divide-y divide-black/8">
                                 {items.map((item) => (
                                     <div

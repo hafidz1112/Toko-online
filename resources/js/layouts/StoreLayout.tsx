@@ -1,7 +1,7 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import { type ReactNode, useState } from 'react';
 
-import { BagIcon, HeartIcon, SearchIcon, UserIcon } from '../components/Icons';
+import { BagIcon, SearchIcon, UserIcon } from '../components/Icons';
 import type { SharedProps, StoreContent } from '../types/store';
 
 interface StoreLayoutProps {
@@ -16,6 +16,7 @@ export default function StoreLayout({ children, promoBar, initialSearch = '' }: 
     const { toast, error } = page.flash;
     const user = auth?.user ?? null;
     const [headerSearch, setHeaderSearch] = useState(initialSearch);
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     function handleHeaderSearch(event: React.FormEvent) {
         event.preventDefault();
@@ -23,57 +24,44 @@ export default function StoreLayout({ children, promoBar, initialSearch = '' }: 
         router.get('/', term ? { search: term } : {}, { preserveState: true });
     }
 
-    const showPromo = promoBar ? promoBar.is_active : true;
+    const showPromo = promoBar ? promoBar.is_active : false;
 
     return (
         <div className="flex min-h-screen flex-col bg-[#F6F5F2] text-[#141414]">
-            {showPromo && (
-                <div className="bg-[#111111] px-4 py-2 text-center text-[10px] font-semibold tracking-[0.18em] text-[#E6E4DD] uppercase sm:text-[11px]">
-                    {promoBar ? (
-                        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-1">
-                            <span>{promoBar.title}</span>
-                            {promoBar.subtitle && <span className="hidden text-zinc-500 sm:inline">|</span>}
-                            {promoBar.subtitle && <span className="text-zinc-300">{promoBar.subtitle}</span>}
-                            {promoBar.cta_label && promoBar.cta_href && (
-                                <Link
-                                    href={promoBar.cta_href}
-                                    className="text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
-                                >
-                                    {promoBar.cta_label}
-                                </Link>
-                            )}
-                        </div>
-                    ) : (
-                        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-1">
-                            <span>GRATIS ONGKIR MIN. RP 1.000.000</span>
-                            <span className="text-zinc-600">|</span>
-                            <span>100% PRODUK ORIGINAL</span>
-                            <span className="hidden text-zinc-600 sm:inline">|</span>
-                            <span className="hidden sm:inline">KOLEKSI EDISI TERBATAS</span>
-                        </div>
-                    )}
+            {showPromo && promoBar && (
+                <div className="border-b border-black/10 bg-[#141414] px-4 py-2 text-center text-[11px] font-medium tracking-wide text-[#E6E4DD]">
+                    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                        <span className="font-semibold text-white">{promoBar.title}</span>
+                        {promoBar.subtitle && <span className="hidden text-zinc-500 sm:inline">·</span>}
+                        {promoBar.subtitle && <span className="text-zinc-300">{promoBar.subtitle}</span>}
+                        {promoBar.cta_label && promoBar.cta_href && (
+                            <Link
+                                href={promoBar.cta_href}
+                                className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+                            >
+                                {promoBar.cta_label}
+                            </Link>
+                        )}
+                    </div>
                 </div>
             )}
 
-            <header className="sticky top-0 z-30 border-b border-black/8 bg-[#F6F5F2]/92 backdrop-blur-md">
+            <header className="sticky top-0 z-30 border-b border-black/10 bg-[#F6F5F2]/95 backdrop-blur-md">
                 <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
                     <div className="flex items-center gap-8">
                         <Link href="/" className="font-display text-2xl font-extrabold tracking-tight text-[#141414]">
                             STRIDE.
                         </Link>
 
-                        <nav className="hidden items-center gap-6 text-[13px] font-medium text-[#52514D] lg:flex">
+                        <nav className="hidden items-center gap-6 text-sm font-medium text-[#52514D] md:flex">
                             <Link href="/#katalog" className="transition hover:text-[#141414]">
                                 Katalog
                             </Link>
                             <Link href="/#koleksi" className="transition hover:text-[#141414]">
                                 Koleksi
                             </Link>
-                            <Link href="/#unggulan" className="transition hover:text-[#141414]">
-                                Unggulan
-                            </Link>
                             <Link href="/#cerita" className="transition hover:text-[#141414]">
-                                Tentang Kami
+                                Tentang
                             </Link>
                             {user && (
                                 <Link href="/my-orders" className="transition hover:text-[#141414]">
@@ -83,24 +71,24 @@ export default function StoreLayout({ children, promoBar, initialSearch = '' }: 
                         </nav>
                     </div>
 
-                    <div className="flex items-center gap-2.5 sm:gap-3">
-                        <form onSubmit={handleHeaderSearch} className="relative hidden md:block">
-                            <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 size-3.5 -translate-y-1/2 text-[#8C8A82]" />
+                    <div className="flex items-center gap-2 sm:gap-3">
+                        <form onSubmit={handleHeaderSearch} className="relative hidden lg:block">
+                            <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 size-3.5 -translate-y-1/2 text-[#7D7B74]" />
                             <input
                                 type="search"
                                 value={headerSearch}
                                 onChange={(event) => setHeaderSearch(event.target.value)}
-                                placeholder="Cari sneakers..."
-                                className="w-48 rounded-full border border-black/10 bg-[#ECEAE4] py-1.5 pr-4 pl-9 text-xs text-[#141414] placeholder-[#8C8A82] outline-none transition focus:w-56 focus:border-black/30 focus:bg-white"
+                                placeholder="Cari sepatu..."
+                                className="w-48 rounded-lg border border-black/12 bg-white py-1.5 pr-3 pl-9 text-xs text-[#141414] placeholder-[#8C8A82] outline-none transition focus:w-56 focus:border-[#141414]"
                             />
                         </form>
 
                         {user?.is_admin && (
                             <Link
                                 href="/admin"
-                                className="hidden rounded-full bg-[#141414] px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-white transition hover:bg-black/80 sm:inline-flex"
+                                className="hidden rounded-lg border border-black/15 bg-white px-3 py-1.5 text-xs font-semibold text-[#141414] transition hover:border-[#141414] sm:inline-flex"
                             >
-                                Panel Admin
+                                Admin
                             </Link>
                         )}
 
@@ -108,27 +96,19 @@ export default function StoreLayout({ children, promoBar, initialSearch = '' }: 
                             href={user ? '/my-orders' : '/login'}
                             aria-label={user ? 'Pesanan Saya' : 'Masuk Akun'}
                             title={user ? `Akun: ${user.name}` : 'Masuk / Daftar'}
-                            className="inline-flex size-9 items-center justify-center rounded-full text-[#141414] transition hover:bg-black/5"
+                            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#141414] transition hover:bg-black/5"
                         >
-                            <UserIcon className="size-4.5" />
-                        </Link>
-
-                        <Link
-                            href="/#unggulan"
-                            aria-label="Produk Unggulan"
-                            title="Produk Unggulan"
-                            className="hidden size-9 items-center justify-center rounded-full text-[#141414] transition hover:bg-black/5 sm:inline-flex"
-                        >
-                            <HeartIcon className="size-4.5" />
+                            <UserIcon className="size-4" />
+                            <span className="hidden sm:inline">{user ? user.name.split(' ')[0] : 'Masuk'}</span>
                         </Link>
 
                         <Link
                             href="/cart"
                             aria-label="Keranjang Belanja"
-                            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold text-[#141414] transition hover:bg-black/5"
+                            className="inline-flex items-center gap-2 rounded-lg bg-[#141414] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-black/85"
                         >
-                            <BagIcon className="size-4.5" />
-                            <span>({cartCount})</span>
+                            <BagIcon className="size-4" />
+                            <span>{cartCount}</span>
                         </Link>
 
                         {user && (
@@ -136,13 +116,89 @@ export default function StoreLayout({ children, promoBar, initialSearch = '' }: 
                                 href="/logout"
                                 method="post"
                                 as="button"
-                                className="hidden rounded-full border border-black/12 px-3 py-1.5 text-[11px] font-semibold text-[#52514D] transition hover:border-black/30 hover:text-[#141414] sm:inline-flex"
+                                className="hidden rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#6E6C65] transition hover:bg-black/5 hover:text-[#141414] md:inline-flex"
                             >
                                 Keluar
                             </Link>
                         )}
+
+                        <button
+                            type="button"
+                            onClick={() => setMobileMenuOpen((prev) => !prev)}
+                            aria-label="Toggle menu"
+                            aria-expanded={mobileMenuOpen}
+                            className="inline-flex items-center justify-center rounded-lg border border-black/12 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#141414] md:hidden"
+                        >
+                            {mobileMenuOpen ? 'Tutup' : 'Menu'}
+                        </button>
                     </div>
                 </div>
+
+                {mobileMenuOpen && (
+                    <div className="border-t border-black/10 bg-[#F6F5F2] px-4 py-4 md:hidden">
+                        <form onSubmit={handleHeaderSearch} className="relative mb-3">
+                            <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 size-3.5 -translate-y-1/2 text-[#7D7B74]" />
+                            <input
+                                type="search"
+                                value={headerSearch}
+                                onChange={(event) => setHeaderSearch(event.target.value)}
+                                placeholder="Cari nama, brand, atau warna..."
+                                className="w-full rounded-lg border border-black/12 bg-white py-2 pr-3 pl-9 text-sm text-[#141414] outline-none focus:border-[#141414]"
+                            />
+                        </form>
+                        <nav className="flex flex-col gap-2 text-sm font-medium text-[#141414]">
+                            <Link
+                                href="/#katalog"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="rounded-lg px-2 py-1.5 hover:bg-black/5"
+                            >
+                                Katalog
+                            </Link>
+                            <Link
+                                href="/#koleksi"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="rounded-lg px-2 py-1.5 hover:bg-black/5"
+                            >
+                                Koleksi
+                            </Link>
+                            <Link
+                                href="/#cerita"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="rounded-lg px-2 py-1.5 hover:bg-black/5"
+                            >
+                                Tentang Kami
+                            </Link>
+                            {user && (
+                                <Link
+                                    href="/my-orders"
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="rounded-lg px-2 py-1.5 hover:bg-black/5"
+                                >
+                                    Pesanan Saya
+                                </Link>
+                            )}
+                            {user?.is_admin && (
+                                <Link
+                                    href="/admin"
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="rounded-lg px-2 py-1.5 font-semibold hover:bg-black/5"
+                                >
+                                    Panel Admin
+                                </Link>
+                            )}
+                            {user && (
+                                <Link
+                                    href="/logout"
+                                    method="post"
+                                    as="button"
+                                    className="rounded-lg px-2 py-1.5 text-left text-rose-700 hover:bg-rose-50"
+                                >
+                                    Keluar
+                                </Link>
+                            )}
+                        </nav>
+                    </div>
+                )}
             </header>
 
             {(typeof toast === 'string' || typeof error === 'string' || typeof status === 'string') && (
@@ -150,7 +206,7 @@ export default function StoreLayout({ children, promoBar, initialSearch = '' }: 
                     {typeof toast === 'string' && (
                         <div
                             role="status"
-                            className="rounded-xl border border-black/10 bg-[#141414] px-4 py-3 text-xs font-medium text-white shadow-sm"
+                            className="rounded-xl border border-black/10 bg-[#141414] px-4 py-3 text-sm font-medium text-white"
                         >
                             {toast}
                         </div>
@@ -158,7 +214,7 @@ export default function StoreLayout({ children, promoBar, initialSearch = '' }: 
                     {typeof status === 'string' && (
                         <div
                             role="status"
-                            className="mt-2 rounded-xl border border-black/10 bg-white px-4 py-3 text-xs font-medium text-[#141414]"
+                            className="mt-2 rounded-xl border border-black/10 bg-white px-4 py-3 text-sm font-medium text-[#141414]"
                         >
                             {status}
                         </div>
@@ -166,7 +222,7 @@ export default function StoreLayout({ children, promoBar, initialSearch = '' }: 
                     {typeof error === 'string' && (
                         <div
                             role="alert"
-                            className="mt-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800"
+                            className="mt-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800"
                         >
                             {error}
                         </div>
@@ -176,117 +232,82 @@ export default function StoreLayout({ children, promoBar, initialSearch = '' }: 
 
             <main className="flex-1">{children}</main>
 
-            <footer className="mt-20 border-t border-black/10 bg-[#F6F5F2]">
-                <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-                    <div className="grid gap-10 md:grid-cols-12">
-                        <div className="md:col-span-5">
+            <footer className="mt-20 border-t border-black/10 bg-[#EFECE6]">
+                <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+                    <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
+                        <div className="max-w-sm">
                             <Link
                                 href="/"
-                                className="font-display text-3xl font-extrabold tracking-tight text-[#141414]"
+                                className="font-display text-2xl font-extrabold tracking-tight text-[#141414]"
                             >
                                 STRIDE.
                             </Link>
-                            <p className="mt-3 max-w-xs text-xs leading-relaxed text-[#6E6C65]">
-                                Lebih dari sekadar sneakers. Kurasi sepatu lari, lifestyle, basket, dan trail autentik
-                                untuk setiap langkah Anda.
+                            <p className="mt-2.5 text-sm leading-relaxed text-[#52514D]">
+                                Toko sepatu kurasi untuk lari, lifestyle, basket, dan trail dengan pengemasan double-box
+                                dan kontrol kualitas sebelum pengiriman.
                             </p>
-                            <div className="mt-5 flex items-center gap-2.5 text-xs font-semibold text-[#141414]">
-                                <span className="inline-flex size-8 items-center justify-center rounded-full border border-black/15">
-                                    IG
-                                </span>
-                                <span className="inline-flex size-8 items-center justify-center rounded-full border border-black/15">
-                                    TT
-                                </span>
-                                <span className="inline-flex size-8 items-center justify-center rounded-full border border-black/15">
-                                    YT
-                                </span>
-                            </div>
                         </div>
 
-                        <div className="grid grid-cols-3 gap-6 text-xs md:col-span-7">
+                        <div className="grid grid-cols-2 gap-10 text-sm sm:gap-16">
                             <div className="space-y-2.5">
-                                <p className="font-bold text-[#141414]">Toko</p>
-                                <ul className="space-y-2 text-[#6E6C65]">
+                                <p className="text-xs font-bold tracking-wider text-[#141414] uppercase">Belanja</p>
+                                <ul className="space-y-2 text-[#52514D]">
                                     <li>
                                         <Link href="/#katalog" className="hover:text-[#141414]">
-                                            Semua Produk
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link href="/#unggulan" className="hover:text-[#141414]">
-                                            Pilihan Unggulan
+                                            Semua Sepatu
                                         </Link>
                                     </li>
                                     <li>
                                         <Link href="/#koleksi" className="hover:text-[#141414]">
-                                            Koleksi Kategori
+                                            Kategori
                                         </Link>
                                     </li>
                                     <li>
                                         <Link href="/cart" className="hover:text-[#141414]">
-                                            Keranjang Belanja
+                                            Keranjang
                                         </Link>
                                     </li>
                                 </ul>
                             </div>
 
                             <div className="space-y-2.5">
-                                <p className="font-bold text-[#141414]">Bantuan</p>
-                                <ul className="space-y-2 text-[#6E6C65]">
+                                <p className="text-xs font-bold tracking-wider text-[#141414] uppercase">Akun</p>
+                                <ul className="space-y-2 text-[#52514D]">
                                     <li>
                                         <Link href={user ? '/my-orders' : '/login'} className="hover:text-[#141414]">
-                                            Lacak Pesanan
+                                            {user ? 'Pesanan Saya' : 'Masuk'}
                                         </Link>
                                     </li>
-                                    <li>
-                                        <Link href="/#keunggulan" className="hover:text-[#141414]">
-                                            Pengiriman Ekspres
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link href="/#keunggulan" className="hover:text-[#141414]">
-                                            Kebijakan Retur
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link href="/#katalog" className="hover:text-[#141414]">
-                                            Panduan Ukuran EU
-                                        </Link>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <div className="space-y-2.5">
-                                <p className="font-bold text-[#141414]">Perusahaan</p>
-                                <ul className="space-y-2 text-[#6E6C65]">
+                                    {!user && (
+                                        <li>
+                                            <Link href="/register" className="hover:text-[#141414]">
+                                                Daftar Akun
+                                            </Link>
+                                        </li>
+                                    )}
                                     <li>
                                         <Link href="/#cerita" className="hover:text-[#141414]">
-                                            Tentang Kami
+                                            Tentang STRIDE
                                         </Link>
                                     </li>
-                                    <li>
-                                        <Link href="/#budaya" className="hover:text-[#141414]">
-                                            Cerita Komunitas
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link
-                                            href={user?.is_admin ? '/admin' : '/login'}
-                                            className="hover:text-[#141414]"
-                                        >
-                                            {user?.is_admin ? 'Dashboard Admin' : 'Masuk / Daftar'}
-                                        </Link>
-                                    </li>
+                                    {user?.is_admin && (
+                                        <li>
+                                            <Link
+                                                href="/admin"
+                                                className="font-semibold text-[#141414] hover:underline"
+                                            >
+                                                Dashboard Admin
+                                            </Link>
+                                        </li>
+                                    )}
                                 </ul>
                             </div>
                         </div>
                     </div>
 
-                    <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-black/8 pt-6 text-[11px] text-[#7D7B74] sm:flex-row sm:items-center">
-                        <p>© 2026 STRIDE. Hak cipta dilindungi.</p>
-                        <p className="font-display text-xs font-bold tracking-[0.14em] text-[#141414] uppercase">
-                            SNEAKERS MOVE PEOPLE.
-                        </p>
+                    <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-black/10 pt-6 text-xs text-[#6E6C65] sm:flex-row sm:items-center">
+                        <p>© 2026 STRIDE Footwear. Seluruh hak cipta dilindungi.</p>
+                        <p>Kurasi Sepatu &amp; Performa</p>
                     </div>
                 </div>
             </footer>

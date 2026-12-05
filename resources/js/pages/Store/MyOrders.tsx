@@ -10,14 +10,14 @@ export default function MyOrders({ orders }: { orders: Order[] }) {
         <StoreLayout>
             <Head title="Pesanan Saya — STRIDE." />
             <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-                <div className="border-b border-black/8 pb-4">
-                    <h1 className="font-display text-3xl font-extrabold text-[#141414] uppercase sm:text-4xl">
-                        RIWAYAT PESANAN SAYA
+                <div className="border-b border-black/10 pb-4">
+                    <h1 className="text-2xl font-bold tracking-tight text-[#141414] sm:text-3xl">
+                        Riwayat Pesanan Saya
                     </h1>
                 </div>
 
                 {orders.length === 0 ? (
-                    <div className="mt-8 rounded-3xl border border-dashed border-black/15 bg-white p-12 text-center">
+                    <div className="mt-8 rounded-2xl border border-dashed border-black/15 bg-white p-12 text-center">
                         <p className="text-sm font-bold text-[#141414]">Belum ada pesanan.</p>
                         <Link
                             href="/"

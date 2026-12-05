@@ -7,13 +7,13 @@ export default function Login() {
         <StoreLayout>
             <Head title="Masuk — STRIDE." />
             <div className="mx-auto max-w-md px-4 py-14 sm:px-6">
-                <div className="rounded-3xl border border-black/8 bg-white p-8">
+                <div className="rounded-2xl border border-black/8 bg-white p-8">
                     <div className="mb-6">
-                        <p className="text-[11px] font-bold tracking-[0.2em] text-[#7D7B74] uppercase">Akun STRIDE</p>
-                        <h1 className="font-display mt-1 text-3xl font-extrabold text-[#141414] uppercase">
-                            MASUK KE AKUN ANDA
-                        </h1>
-                        <p className="mt-1 text-xs text-[#6E6C65]">Kelola pesanan Anda atau akses panel admin toko.</p>
+                        <p className="text-[11px] font-semibold tracking-[0.18em] text-[#6E6C65] uppercase">
+                            Akun STRIDE
+                        </p>
+                        <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#141414]">Masuk ke Akun Anda</h1>
+                        <p className="mt-1 text-sm text-[#6E6C65]">Kelola pesanan Anda atau akses panel admin toko.</p>
                     </div>
 
                     <Form action="/login" method="post" className="space-y-4">
@@ -68,7 +68,7 @@ export default function Login() {
                                 <button
                                     type="submit"
                                     disabled={processing}
-                                    className="w-full rounded-xl bg-[#141414] px-4 py-3 text-xs font-bold tracking-wide text-white uppercase transition hover:bg-black/85 disabled:opacity-60"
+                                    className="w-full rounded-lg bg-[#141414] px-4 py-3 text-sm font-semibold text-white transition hover:bg-black/85 disabled:opacity-60"
                                 >
                                     {processing ? 'Memproses...' : 'Masuk'}
                                 </button>

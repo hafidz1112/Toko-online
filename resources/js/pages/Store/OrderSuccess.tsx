@@ -12,13 +12,13 @@ export default function OrderSuccess({ order }: { order: Order }) {
         <StoreLayout>
             <Head title={`Pesanan ${order.order_number} — STRIDE.`} />
             <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-                <div className="rounded-3xl border border-black/8 bg-white p-8">
+                <div className="rounded-2xl border border-black/8 bg-white p-8">
                     <div className="flex flex-wrap items-start justify-between gap-4 border-b border-black/8 pb-6">
                         <div>
                             <p className="text-[11px] font-bold tracking-[0.2em] text-emerald-700 uppercase">
                                 Pesanan Diterima
                             </p>
-                            <h1 className="font-display mt-1 text-3xl font-extrabold text-[#141414] uppercase">
+                            <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#141414]">
                                 #{order.order_number}
                             </h1>
                             <p className="mt-1 text-xs text-[#6E6C65]">

@@ -24,10 +24,8 @@ export default function Cart({ items, total }: Props) {
         <StoreLayout>
             <Head title="Keranjang Belanja — STRIDE." />
             <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-                <div className="flex items-end justify-between gap-4 border-b border-black/8 pb-4">
-                    <h1 className="font-display text-3xl font-extrabold text-[#141414] uppercase sm:text-4xl">
-                        KERANJANG BELANJA
-                    </h1>
+                <div className="flex items-end justify-between gap-4 border-b border-black/10 pb-4">
+                    <h1 className="text-2xl font-bold tracking-tight text-[#141414] sm:text-3xl">Keranjang Belanja</h1>
                     <Link href="/#katalog" className="text-xs font-semibold text-[#52514D] hover:text-[#141414]">
                         ← Lanjut Belanja
                     </Link>
@@ -120,17 +118,15 @@ export default function Cart({ items, total }: Props) {
                         </div>
 
                         <div className="lg:col-span-4">
-                            <div className="rounded-3xl border border-black/8 bg-white p-6">
-                                <h2 className="font-display text-xl font-extrabold text-[#141414] uppercase">
-                                    Ringkasan Belanja
-                                </h2>
+                            <div className="rounded-2xl border border-black/8 bg-white p-6">
+                                <h2 className="text-base font-bold text-[#141414]">Ringkasan Belanja</h2>
                                 <div className="mt-4 flex items-center justify-between border-t border-black/8 pt-4 text-sm">
                                     <span className="text-[#6E6C65]">Total Pembayaran</span>
                                     <span className="text-lg font-bold text-[#141414]">{formatRupiah(total)}</span>
                                 </div>
                                 <Link
                                     href="/checkout"
-                                    className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#141414] px-5 py-3 text-xs font-bold tracking-wide text-white uppercase transition hover:bg-black/85"
+                                    className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-[#141414] px-5 py-3 text-sm font-semibold text-white transition hover:bg-black/85"
                                 >
                                     <span>Lanjut ke Checkout</span>
                                     <ArrowRightIcon className="size-3.5" />

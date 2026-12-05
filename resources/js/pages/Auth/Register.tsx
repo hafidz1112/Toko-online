@@ -7,15 +7,15 @@ export default function Register() {
         <StoreLayout>
             <Head title="Daftar Akun — STRIDE." />
             <div className="mx-auto max-w-md px-4 py-14 sm:px-6">
-                <div className="rounded-3xl border border-black/8 bg-white p-8">
+                <div className="rounded-2xl border border-black/8 bg-white p-8">
                     <div className="mb-6">
-                        <p className="text-[11px] font-bold tracking-[0.2em] text-[#7D7B74] uppercase">
+                        <p className="text-[11px] font-semibold tracking-[0.18em] text-[#6E6C65] uppercase">
                             Buat Akun Baru
                         </p>
-                        <h1 className="font-display mt-1 text-3xl font-extrabold text-[#141414] uppercase">
-                            BERGABUNG DENGAN STRIDE
+                        <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#141414]">
+                            Bergabung dengan STRIDE
                         </h1>
-                        <p className="mt-1 text-xs text-[#6E6C65]">Simpan riwayat pesanan dan checkout lebih cepat.</p>
+                        <p className="mt-1 text-sm text-[#6E6C65]">Simpan riwayat pesanan dan checkout lebih cepat.</p>
                     </div>
 
                     <Form action="/register" method="post" className="space-y-4">
@@ -92,7 +92,7 @@ export default function Register() {
                                 <button
                                     type="submit"
                                     disabled={processing}
-                                    className="w-full rounded-xl bg-[#141414] px-4 py-3 text-xs font-bold tracking-wide text-white uppercase transition hover:bg-black/85 disabled:opacity-60"
+                                    className="w-full rounded-lg bg-[#141414] px-4 py-3 text-sm font-semibold text-white transition hover:bg-black/85 disabled:opacity-60"
                                 >
                                     {processing ? 'Mendaftarkan...' : 'Daftar'}
                                 </button>
