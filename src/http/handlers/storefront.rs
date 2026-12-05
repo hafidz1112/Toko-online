@@ -6,7 +6,7 @@ use laravel::pagination::Paginator;
 use laravel::prelude::*;
 use serde::Serialize;
 
-use crate::models::{Category, Shoe, StoreContent, User};
+use crate::models::{Category, Shoe, ShoeComment, StoreContent, User};
 
 #[laravel::query]
 #[derive(Serialize)]
@@ -137,11 +137,18 @@ pub async fn show(auth: Auth<User>, shoe: Shoe) -> laravel::Result<Page> {
         .get()
         .await?;
 
+    let comments = ShoeComment::query()
+        .filter(ShoeComment::shoe_id.eq(shoe.id))
+        .order_by(ShoeComment::id.desc())
+        .get()
+        .await?;
+
     Ok(inertia::render(
         "Store/Show",
         props! {
             shoe,
             relatedShoes => related_shoes,
+            comments,
         },
     ))
 }

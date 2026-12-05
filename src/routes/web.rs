@@ -3,7 +3,7 @@ use laravel::prelude::*;
 use laravel::routing::{Action, resource};
 
 use crate::http::handlers::admin::{categories, contents, dashboard, orders as admin_orders, shoes};
-use crate::http::handlers::{auth, cart, orders, storefront};
+use crate::http::handlers::{auth, cart, orders, shoe_comments, storefront};
 use crate::http::middleware::require_admin;
 
 pub fn routes(route: &mut Router) {
@@ -11,6 +11,8 @@ pub fn routes(route: &mut Router) {
     route.get("/", storefront::index);
     route.get("/catalog", storefront::catalog);
     route.get("/shoes/{shoe:slug}", storefront::show);
+    route.post("/shoes/{shoe:slug}/comments", shoe_comments::store);
+    route.get("/comments/{shoe_comment}/photo", shoe_comments::photo);
 
     // Shopping cart & checkout
     route.get("/cart", cart::index);
@@ -34,6 +36,7 @@ pub fn routes(route: &mut Router) {
     route.middleware(Authenticate).group(|route| {
         route.post("/logout", auth::logout);
         route.get("/my-orders", orders::index);
+        route.delete("/comments/{shoe_comment}", shoe_comments::destroy);
     });
 
     // Admin dashboard & content management

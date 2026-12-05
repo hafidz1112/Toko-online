@@ -39,6 +39,18 @@ export interface Shoe {
     category?: Category;
 }
 
+export interface ShoeComment {
+    id: number;
+    shoe_id: number;
+    user_id: number | null;
+    author_name: string;
+    rating: number | null;
+    body: string;
+    has_photo: boolean;
+    created_at: string;
+    updated_at: string;
+}
+
 export interface StoreContent {
     id: number;
     section_key: string;

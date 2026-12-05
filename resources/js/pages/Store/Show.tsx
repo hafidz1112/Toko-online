@@ -1,16 +1,18 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 
 import { ArrowRightIcon } from '../../components/Icons';
+import ShoeCommentsSection from '../../components/ShoeCommentsSection';
 import StoreLayout from '../../layouts/StoreLayout';
 import { formatRupiah, getShoeSwatches, parseSizes } from '../../lib/format';
-import type { Shoe } from '../../types/store';
+import type { Shoe, ShoeComment } from '../../types/store';
 
 interface Props {
     shoe: Shoe;
     relatedShoes: Shoe[];
+    comments: ShoeComment[];
 }
 
-export default function Show({ shoe, relatedShoes }: Props) {
+export default function Show({ shoe, relatedShoes, comments }: Props) {
     const sizes = parseSizes(shoe.sizes);
     const swatches = getShoeSwatches(shoe.color);
     const { data, setData, post, processing, errors } = useForm({
@@ -165,6 +167,8 @@ export default function Show({ shoe, relatedShoes }: Props) {
                         </div>
                     </div>
                 </div>
+
+                <ShoeCommentsSection shoeSlug={shoe.slug} comments={comments} />
 
                 {relatedShoes.length > 0 && (
                     <section className="mt-14">
