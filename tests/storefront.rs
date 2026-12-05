@@ -122,3 +122,77 @@ async fn shoe_detail_shows_published_and_hides_draft_for_guests(app: Application
 
     Ok(())
 }
+
+#[laravel::test]
+async fn catalog_page_lists_all_published_shoes_and_supports_filters(app: Application) -> laravel::Result<()> {
+    app.command("migrate --force").await.assert_successful();
+    let running = create!(Category::factory() {
+        name: "Running",
+        slug: "running",
+    })
+    .await?;
+
+    let lifestyle = create!(Category::factory() {
+        name: "Lifestyle",
+        slug: "lifestyle",
+    })
+    .await?;
+
+    let available = create!(Shoe::factory() {
+        category: &running,
+        name: "Stride Carbon",
+        slug: "stride-carbon",
+        brand: "AeroRun",
+        stock: 5,
+        is_published: true,
+    })
+    .await?;
+
+    let _out_of_stock = create!(Shoe::factory() {
+        category: &running,
+        name: "Empty Stock Runner",
+        slug: "empty-stock-runner",
+        brand: "AeroRun",
+        stock: 0,
+        is_published: true,
+    })
+    .await?;
+
+    let _other_brand = create!(Shoe::factory() {
+        category: &lifestyle,
+        name: "Urban Low",
+        slug: "urban-low",
+        brand: "Veloce",
+        stock: 8,
+        is_published: true,
+    })
+    .await?;
+
+    let _draft = create!(Shoe::factory() {
+        category: &running,
+        name: "Draft Runner",
+        slug: "draft-runner",
+        brand: "AeroRun",
+        stock: 5,
+        is_published: false,
+    })
+    .await?;
+
+    app.get("/catalog")
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .component("Store/Catalog")
+        .has("brands")
+        .has_count("shoes.data", 3);
+
+    app.get("/catalog?category=running&brand=AeroRun&availability=available")
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .component("Store/Catalog")
+        .has_count("shoes.data", 1)
+        .equals("shoes.data.0.id", available.id);
+
+    Ok(())
+}

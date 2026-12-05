@@ -21,7 +21,7 @@ export default function StoreLayout({ children, promoBar, initialSearch = '' }: 
     function handleHeaderSearch(event: React.FormEvent) {
         event.preventDefault();
         const term = headerSearch.trim();
-        router.get('/', term ? { search: term } : {}, { preserveState: true });
+        router.get('/catalog', term ? { search: term } : {}, { preserveState: true });
     }
 
     const showPromo = promoBar ? promoBar.is_active : false;
@@ -54,7 +54,7 @@ export default function StoreLayout({ children, promoBar, initialSearch = '' }: 
                         </Link>
 
                         <nav className="hidden items-center gap-6 text-sm font-medium text-[#52514D] md:flex">
-                            <Link href="/#katalog" className="transition hover:text-[#141414]">
+                            <Link href="/catalog" className="transition hover:text-[#141414]">
                                 Katalog
                             </Link>
                             <Link href="/#koleksi" className="transition hover:text-[#141414]">
@@ -148,7 +148,7 @@ export default function StoreLayout({ children, promoBar, initialSearch = '' }: 
                         </form>
                         <nav className="flex flex-col gap-2 text-sm font-medium text-[#141414]">
                             <Link
-                                href="/#katalog"
+                                href="/catalog"
                                 onClick={() => setMobileMenuOpen(false)}
                                 className="rounded-lg px-2 py-1.5 hover:bg-black/5"
                             >
@@ -253,7 +253,7 @@ export default function StoreLayout({ children, promoBar, initialSearch = '' }: 
                                 <p className="text-xs font-bold tracking-wider text-[#141414] uppercase">Belanja</p>
                                 <ul className="space-y-2 text-[#52514D]">
                                     <li>
-                                        <Link href="/#katalog" className="hover:text-[#141414]">
+                                        <Link href="/catalog" className="hover:text-[#141414]">
                                             Semua Sepatu
                                         </Link>
                                     </li>

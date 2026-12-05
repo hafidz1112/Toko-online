@@ -26,7 +26,7 @@ export default function Cart({ items, total }: Props) {
             <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
                 <div className="flex items-end justify-between gap-4 border-b border-black/10 pb-4">
                     <h1 className="text-2xl font-bold tracking-tight text-[#141414] sm:text-3xl">Keranjang Belanja</h1>
-                    <Link href="/#katalog" className="text-xs font-semibold text-[#52514D] hover:text-[#141414]">
+                    <Link href="/catalog" className="text-xs font-semibold text-[#52514D] hover:text-[#141414]">
                         ← Lanjut Belanja
                     </Link>
                 </div>
@@ -38,7 +38,7 @@ export default function Cart({ items, total }: Props) {
                             Pilih sepatu favorit Anda dari katalog untuk mulai berbelanja.
                         </p>
                         <Link
-                            href="/"
+                            href="/catalog"
                             className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#141414] px-6 py-2.5 text-xs font-semibold text-white hover:bg-black/85"
                         >
                             <span>Lihat Katalog Sepatu</span>

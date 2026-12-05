@@ -9,6 +9,7 @@ use crate::http::middleware::require_admin;
 pub fn routes(route: &mut Router) {
     // Public storefront
     route.get("/", storefront::index);
+    route.get("/catalog", storefront::catalog);
     route.get("/shoes/{shoe:slug}", storefront::show);
 
     // Shopping cart & checkout

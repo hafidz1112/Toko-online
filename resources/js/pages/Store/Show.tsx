@@ -30,13 +30,13 @@ export default function Show({ shoe, relatedShoes }: Props) {
 
             <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
                 <nav className="mb-6 flex items-center gap-2 text-xs text-[#7D7B74]">
-                    <Link href="/" className="hover:text-[#141414]">
+                    <Link href="/catalog" className="hover:text-[#141414]">
                         Katalog
                     </Link>
                     <span>/</span>
                     {shoe.category && (
                         <>
-                            <Link href={`/?category=${shoe.category.slug}`} className="hover:text-[#141414]">
+                            <Link href={`/catalog?category=${shoe.category.slug}`} className="hover:text-[#141414]">
                                 {shoe.category.name}
                             </Link>
                             <span>/</span>

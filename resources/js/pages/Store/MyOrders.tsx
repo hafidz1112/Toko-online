@@ -20,7 +20,7 @@ export default function MyOrders({ orders }: { orders: Order[] }) {
                     <div className="mt-8 rounded-2xl border border-dashed border-black/15 bg-white p-12 text-center">
                         <p className="text-sm font-bold text-[#141414]">Belum ada pesanan.</p>
                         <Link
-                            href="/"
+                            href="/catalog"
                             className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#141414] px-5 py-2.5 text-xs font-semibold text-white hover:bg-black/85"
                         >
                             <span>Jelajahi Sepatu</span>
