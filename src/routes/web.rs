@@ -14,16 +14,6 @@ pub fn routes(route: &mut Router) {
     route.post("/shoes/{shoe:slug}/comments", shoe_comments::store);
     route.get("/comments/{shoe_comment}/photo", shoe_comments::photo);
 
-    // Shopping cart & checkout
-    route.get("/cart", cart::index);
-    route.post("/cart", cart::store);
-    route.patch("/cart/{shoe}", cart::update);
-    route.delete("/cart/{shoe}/{size}", cart::destroy);
-
-    route.get("/checkout", orders::create);
-    route.post("/checkout", orders::store);
-    route.get("/orders/{order:order_number}", orders::show);
-
     // Guest-only auth pages
     route.middleware(RedirectIfAuthenticated).group(|route| {
         route.get("/login", auth::show_login);
@@ -32,11 +22,20 @@ pub fn routes(route: &mut Router) {
         route.post("/register", auth::register);
     });
 
-    // Authenticated customer routes
+    // Authenticated customer routes (shopping cart, checkout, orders, comment removal)
     route.middleware(Authenticate).group(|route| {
         route.post("/logout", auth::logout);
         route.get("/my-orders", orders::index);
         route.delete("/comments/{shoe_comment}", shoe_comments::destroy);
+
+        route.get("/cart", cart::index);
+        route.post("/cart", cart::store);
+        route.patch("/cart/{shoe}", cart::update);
+        route.delete("/cart/{shoe}/{size}", cart::destroy);
+
+        route.get("/checkout", orders::create);
+        route.post("/checkout", orders::store);
+        route.get("/orders/{order:order_number}", orders::show);
     });
 
     // Admin dashboard & content management

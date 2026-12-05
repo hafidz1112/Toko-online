@@ -1,7 +1,7 @@
-import { Link, router } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 
 import { formatRupiah, getShoeSwatches, parseSizes } from '../lib/format';
-import type { Shoe } from '../types/store';
+import type { SharedProps, Shoe } from '../types/store';
 import { CartIcon, HeartIcon } from './Icons';
 
 interface ShoeCardProps {
@@ -11,12 +11,18 @@ interface ShoeCardProps {
 }
 
 export default function ShoeCard({ shoe, wishlisted, onToggleWishlist }: ShoeCardProps) {
+    const user = usePage<SharedProps>().props.auth?.user ?? null;
     const sizes = parseSizes(shoe.sizes);
     const swatches = getShoeSwatches(shoe.color);
 
     function handleQuickAdd(event: React.MouseEvent) {
         event.preventDefault();
         event.stopPropagation();
+
+        if (!user) {
+            router.get('/login');
+            return;
+        }
 
         if (shoe.stock <= 0) {
             router.get(`/shoes/${shoe.slug}`);
@@ -113,7 +119,12 @@ export default function ShoeCard({ shoe, wishlisted, onToggleWishlist }: ShoeCar
                         type="button"
                         onClick={handleQuickAdd}
                         disabled={shoe.stock <= 0}
-                        aria-label={`Tambah ${shoe.name} ke keranjang`}
+                        title={!user && shoe.stock > 0 ? 'Masuk untuk menambahkan ke keranjang' : undefined}
+                        aria-label={
+                            !user && shoe.stock > 0
+                                ? `Masuk untuk menambahkan ${shoe.name} ke keranjang`
+                                : `Tambah ${shoe.name} ke keranjang`
+                        }
                         className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#141414] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-black/85 disabled:cursor-not-allowed disabled:bg-black/20"
                     >
                         <CartIcon className="size-3.5" />

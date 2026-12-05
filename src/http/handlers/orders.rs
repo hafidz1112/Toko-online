@@ -127,7 +127,9 @@ pub async fn store(auth: Auth<User>, session: Session, Valid(form): Valid<Checko
     Ok(redirect!(show, &order))
 }
 
-pub async fn show(order: Order) -> laravel::Result<Page> {
+pub async fn show(Authenticated(user): Authenticated<User>, order: Order) -> laravel::Result<Page> {
+    laravel::abort_if(order.user_id != Some(user.id) && !user.is_admin, 403)?;
+
     let mut order = order;
     order.load(Order::items).await?;
 

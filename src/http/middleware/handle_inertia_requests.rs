@@ -9,12 +9,16 @@ pub struct HandleInertiaRequests;
 impl inertia::Middleware for HandleInertiaRequests {
     async fn share(&self, request: &Request) -> laravel::Result<Props> {
         let user: Option<User> = request.user().await?;
-        let cart_count: i32 = request
-            .session()
-            .ok()
-            .and_then(|session| session.get::<Vec<CartEntry>>(CART_SESSION_KEY))
-            .map(|entries| entries.into_iter().map(|entry| entry.quantity).sum())
-            .unwrap_or(0);
+        let cart_count: i32 = if user.is_some() {
+            request
+                .session()
+                .ok()
+                .and_then(|session| session.get::<Vec<CartEntry>>(CART_SESSION_KEY))
+                .map(|entries| entries.into_iter().map(|entry| entry.quantity).sum())
+                .unwrap_or(0)
+        } else {
+            0
+        };
 
         Ok(props! {
             name => laravel::config().app.name.clone(),

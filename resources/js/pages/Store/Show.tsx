@@ -1,10 +1,10 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
 
 import { ArrowRightIcon } from '../../components/Icons';
 import ShoeCommentsSection from '../../components/ShoeCommentsSection';
 import StoreLayout from '../../layouts/StoreLayout';
 import { formatRupiah, getShoeSwatches, parseSizes } from '../../lib/format';
-import type { Shoe, ShoeComment } from '../../types/store';
+import type { SharedProps, Shoe, ShoeComment } from '../../types/store';
 
 interface Props {
     shoe: Shoe;
@@ -13,6 +13,7 @@ interface Props {
 }
 
 export default function Show({ shoe, relatedShoes, comments }: Props) {
+    const user = usePage<SharedProps>().props.auth?.user ?? null;
     const sizes = parseSizes(shoe.sizes);
     const swatches = getShoeSwatches(shoe.color);
     const { data, setData, post, processing, errors } = useForm({
@@ -149,20 +150,36 @@ export default function Show({ shoe, relatedShoes, comments }: Props) {
                                     )}
                                 </div>
 
-                                <button
-                                    type="submit"
-                                    disabled={processing || shoe.stock <= 0}
-                                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#141414] px-5 py-3 text-sm font-semibold text-white transition hover:bg-black/85 disabled:cursor-not-allowed disabled:bg-black/25"
-                                >
-                                    <span>
-                                        {shoe.stock <= 0
-                                            ? 'Stok Habis'
-                                            : processing
-                                              ? 'Menambahkan...'
-                                              : 'Tambah ke Keranjang'}
-                                    </span>
-                                    {shoe.stock > 0 && !processing && <ArrowRightIcon className="size-3.5" />}
-                                </button>
+                                {user ? (
+                                    <button
+                                        type="submit"
+                                        disabled={processing || shoe.stock <= 0}
+                                        className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#141414] px-5 py-3 text-sm font-semibold text-white transition hover:bg-black/85 disabled:cursor-not-allowed disabled:bg-black/25"
+                                    >
+                                        <span>
+                                            {shoe.stock <= 0
+                                                ? 'Stok Habis'
+                                                : processing
+                                                  ? 'Menambahkan...'
+                                                  : 'Tambah ke Keranjang'}
+                                        </span>
+                                        {shoe.stock > 0 && !processing && <ArrowRightIcon className="size-3.5" />}
+                                    </button>
+                                ) : (
+                                    <div className="space-y-2.5 rounded-xl border border-black/10 bg-[#F6F5F2] p-4">
+                                        <p className="text-xs text-[#52514D]">
+                                            Silakan masuk ke akun Anda terlebih dahulu untuk menambahkan sepatu ke
+                                            keranjang.
+                                        </p>
+                                        <Link
+                                            href="/login"
+                                            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#141414] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-black/85"
+                                        >
+                                            <span>Masuk untuk Tambah ke Keranjang</span>
+                                            <ArrowRightIcon className="size-3.5" />
+                                        </Link>
+                                    </div>
+                                )}
                             </form>
                         </div>
                     </div>
