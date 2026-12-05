@@ -65,6 +65,41 @@ export default function OrderSuccess({ order }: { order: Order }) {
                         </div>
                     </div>
 
+                    {order.has_payment_proof && (
+                        <div className="mt-6 rounded-xl border border-black/8 bg-[#F6F5F2] p-4">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <p className="text-xs font-bold tracking-wider text-[#141414] uppercase">
+                                        Bukti Pembayaran {order.payment_method.toUpperCase()}
+                                    </p>
+                                    <p className="mt-0.5 text-xs text-[#6E6C65]">
+                                        Bukti pembayaran sudah diterima dan sedang menunggu verifikasi admin.
+                                    </p>
+                                </div>
+                                <a
+                                    href={`/orders/${order.order_number}/payment-proof`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="text-xs font-bold text-[#FF4D1C] hover:underline"
+                                >
+                                    Lihat Ukuran Penuh →
+                                </a>
+                            </div>
+                            <a
+                                href={`/orders/${order.order_number}/payment-proof`}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="mt-3 block w-fit overflow-hidden rounded-lg border border-black/10 bg-white"
+                            >
+                                <img
+                                    src={`/orders/${order.order_number}/payment-proof`}
+                                    alt={`Bukti pembayaran ${order.order_number}`}
+                                    className="max-h-48 w-auto object-contain"
+                                />
+                            </a>
+                        </div>
+                    )}
+
                     <div className="mt-8 flex flex-wrap gap-3">
                         <Link
                             href="/"

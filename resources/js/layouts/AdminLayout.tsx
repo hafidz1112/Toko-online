@@ -1,7 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 
-import { DashboardIcon, LayoutIcon, ReceiptIcon, ShoeIcon, TagIcon } from '../components/Icons';
+import { DashboardIcon, LayoutIcon, QrCodeIcon, ReceiptIcon, ShoeIcon, TagIcon } from '../components/Icons';
 import type { SharedProps } from '../types/store';
 
 interface AdminLayoutProps {
@@ -17,6 +17,7 @@ const navItems = [
     { href: '/admin/categories', label: 'Kategori', icon: TagIcon, exact: false },
     { href: '/admin/contents', label: 'Konten Etalase', icon: LayoutIcon, exact: false },
     { href: '/admin/orders', label: 'Pesanan', icon: ReceiptIcon, exact: false },
+    { href: '/admin/qris', label: 'Pembayaran QRIS', icon: QrCodeIcon, exact: false },
 ];
 
 export default function AdminLayout({ title, subtitle, actions, children }: AdminLayoutProps) {

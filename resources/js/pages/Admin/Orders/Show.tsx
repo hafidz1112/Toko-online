@@ -82,6 +82,43 @@ export default function Show({ order }: { order: Order }) {
                         </div>
                     </div>
 
+                    <div className="rounded-2xl border border-zinc-200 bg-white p-6">
+                        <div className="flex items-center justify-between gap-2">
+                            <h2 className="text-base font-bold text-zinc-900">Bukti Pembayaran QRIS</h2>
+                            <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[11px] font-bold text-zinc-700 uppercase">
+                                {order.payment_method}
+                            </span>
+                        </div>
+                        {order.has_payment_proof ? (
+                            <div className="mt-3 space-y-3">
+                                <a
+                                    href={`/orders/${order.order_number}/payment-proof`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="block overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50"
+                                >
+                                    <img
+                                        src={`/orders/${order.order_number}/payment-proof`}
+                                        alt={`Bukti pembayaran ${order.order_number}`}
+                                        className="max-h-64 w-full object-contain"
+                                    />
+                                </a>
+                                <a
+                                    href={`/orders/${order.order_number}/payment-proof`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-block text-xs font-semibold text-[#FF4D1C] hover:underline"
+                                >
+                                    Buka gambar ukuran penuh →
+                                </a>
+                            </div>
+                        ) : (
+                            <p className="mt-3 text-xs text-zinc-500">
+                                Belum ada bukti pembayaran yang tersimpan untuk pesanan ini.
+                            </p>
+                        )}
+                    </div>
+
                     <form onSubmit={handleUpdateStatus} className="rounded-2xl border border-zinc-200 bg-white p-6">
                         <h2 className="text-base font-bold text-zinc-900">Perbarui Status</h2>
                         <select

@@ -29,6 +29,15 @@ pub struct Order {
     pub notes: Option<String>,
     pub status: OrderStatus,
     pub total_amount: Decimal,
+    #[default]
+    pub payment_method: String,
+    #[default]
+    pub has_payment_proof: bool,
+    #[serde(skip)]
+    pub payment_proof_mime: Option<String>,
+    #[serde(skip)]
+    pub payment_proof_data: Option<Vec<u8>>,
+    pub paid_at: Option<Timestamp>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 

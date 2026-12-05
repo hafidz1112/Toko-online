@@ -2,7 +2,7 @@ use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::prelude::*;
 use laravel::routing::{Action, resource};
 
-use crate::http::handlers::admin::{categories, contents, dashboard, orders as admin_orders, shoes};
+use crate::http::handlers::admin::{categories, contents, dashboard, orders as admin_orders, qris, shoes};
 use crate::http::handlers::{auth, cart, orders, shoe_comments, storefront};
 use crate::http::middleware::require_admin;
 
@@ -13,6 +13,7 @@ pub fn routes(route: &mut Router) {
     route.get("/shoes/{shoe:slug}", storefront::show);
     route.post("/shoes/{shoe:slug}/comments", shoe_comments::store);
     route.get("/comments/{shoe_comment}/photo", shoe_comments::photo);
+    route.get("/payment/qris-image", orders::qris_image);
 
     // Guest-only auth pages
     route.middleware(RedirectIfAuthenticated).group(|route| {
@@ -36,6 +37,7 @@ pub fn routes(route: &mut Router) {
         route.get("/checkout", orders::create);
         route.post("/checkout", orders::store);
         route.get("/orders/{order:order_number}", orders::show);
+        route.get("/orders/{order:order_number}/payment-proof", orders::payment_proof);
     });
 
     // Admin dashboard & content management
@@ -53,6 +55,9 @@ pub fn routes(route: &mut Router) {
             route.get("/orders/{order}", admin_orders::show);
             route.put("/orders/{order}", admin_orders::update);
             route.patch("/orders/{order}", admin_orders::update);
+
+            route.get("/qris", qris::index);
+            route.post("/qris", qris::update);
         });
 
     route.fallback(async || laravel::abort(404));

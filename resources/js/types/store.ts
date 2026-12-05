@@ -80,6 +80,18 @@ export interface OrderItem {
     subtotal: string;
 }
 
+export interface PaymentSetting {
+    id: number;
+    provider: string;
+    merchant_name: string;
+    account_label: string | null;
+    instructions: string | null;
+    is_active: boolean;
+    has_qr_image: boolean;
+    created_at: string;
+    updated_at: string;
+}
+
 export interface Order {
     id: number;
     order_number: string;
@@ -89,6 +101,9 @@ export interface Order {
     customer_phone: string;
     shipping_address: string;
     notes: string | null;
+    payment_method: string;
+    has_payment_proof: boolean;
+    paid_at: string | null;
     status: OrderStatus;
     total_amount: string;
     created_at: string;

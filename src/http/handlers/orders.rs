@@ -1,5 +1,6 @@
 use laravel::auth::{Auth, Authenticated};
 use laravel::db;
+use laravel::http::UploadedFile;
 use laravel::inertia::{self, Page, props};
 use laravel::model::{create, update};
 use laravel::numeric::Decimal;
@@ -8,7 +9,7 @@ use laravel::str;
 use laravel::validation::invalid;
 
 use crate::http::handlers::cart::{CART_SESSION_KEY, build_cart_view, read_cart};
-use crate::models::{Order, OrderItem, OrderStatus, Shoe, User};
+use crate::models::{Order, OrderItem, OrderStatus, PaymentSetting, Shoe, User};
 
 #[laravel::input]
 #[validate(anyone)]
@@ -24,6 +25,8 @@ pub struct CheckoutOrder {
     pub shipping_address: String,
     #[validate(max_length(500))]
     pub notes: Option<String>,
+    #[validate(required, image, max_kilobytes(2048))]
+    pub payment_proof: UploadedFile,
 }
 
 pub async fn index(Authenticated(user): Authenticated<User>) -> laravel::Result<Page> {
@@ -43,11 +46,14 @@ pub async fn create(session: Session) -> laravel::Result<Response> {
         return Ok(Redirect::to("/cart").into_response());
     }
 
+    let qris = PaymentSetting::first_where(PaymentSetting::provider.eq("qris")).await?;
+
     Ok(inertia::render(
         "Store/Checkout",
         props! {
             items,
             total,
+            qris,
         },
     )
     .into_response())
@@ -59,6 +65,16 @@ pub async fn store(auth: Auth<User>, session: Session, Valid(form): Valid<Checko
         invalid!(customer_name => "Keranjang belanja kamu masih kosong.");
     }
 
+    let qris = PaymentSetting::first_where(PaymentSetting::provider.eq("qris")).await?;
+    if !qris
+        .as_ref()
+        .is_some_and(|setting| setting.is_active && setting.has_qr_image)
+    {
+        invalid!(payment_proof => "Pembayaran QRIS belum tersedia. Hubungi admin terlebih dahulu.");
+    }
+
+    let proof_mime = form.payment_proof.content_type().unwrap_or("image/jpeg").to_owned();
+    let proof_bytes = form.payment_proof.bytes().await?;
     let user = auth.user().await?;
 
     let order = db::transaction(async |_| {
@@ -100,6 +116,11 @@ pub async fn store(auth: Auth<User>, session: Session, Valid(form): Valid<Checko
             notes: form.notes.as_deref(),
             status: OrderStatus::Pending,
             total_amount: total,
+            payment_method: "qris",
+            has_payment_proof: true,
+            payment_proof_mime: Some(proof_mime.clone()),
+            payment_proof_data: Some(proof_bytes.clone()),
+            paid_at: laravel::now(),
         })
         .await?;
 
@@ -122,7 +143,10 @@ pub async fn store(auth: Auth<User>, session: Session, Valid(form): Valid<Checko
     .await?;
 
     session.forget(CART_SESSION_KEY);
-    inertia::flash("toast", format!("Pesanan {} berhasil dibuat!", order.order_number))?;
+    inertia::flash(
+        "toast",
+        format!("Pembayaran diterima & pesanan {} berhasil dibuat!", order.order_number),
+    )?;
 
     Ok(redirect!(show, &order))
 }
@@ -134,4 +158,30 @@ pub async fn show(Authenticated(user): Authenticated<User>, order: Order) -> lar
     order.load(Order::items).await?;
 
     Ok(inertia::render("Store/OrderSuccess", props! { order }))
+}
+
+pub async fn qris_image() -> laravel::Result<Response> {
+    let qris = PaymentSetting::first_where(PaymentSetting::provider.eq("qris")).await?;
+    let Some(setting) = qris else {
+        laravel::abort!(404, "QR Code QRIS belum tersedia.");
+    };
+
+    let (Some(bytes), Some(mime)) = (setting.qr_data, setting.qr_mime) else {
+        laravel::abort!(404, "QR Code QRIS belum diunggah.");
+    };
+
+    Ok(bytes.with_headers([("content-type", mime.as_str()), ("cache-control", "no-store")]))
+}
+
+pub async fn payment_proof(Authenticated(user): Authenticated<User>, order: Order) -> laravel::Result<Response> {
+    laravel::abort_if(order.user_id != Some(user.id) && !user.is_admin, 403)?;
+
+    let (Some(bytes), Some(mime)) = (order.payment_proof_data, order.payment_proof_mime) else {
+        laravel::abort!(404, "Bukti pembayaran tidak ditemukan.");
+    };
+
+    Ok(bytes.with_headers([
+        ("content-type", mime.as_str()),
+        ("cache-control", "private, max-age=3600"),
+    ]))
 }

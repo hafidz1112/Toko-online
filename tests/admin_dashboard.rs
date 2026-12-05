@@ -1,4 +1,5 @@
-use app::models::{Category, Order, OrderItem, OrderStatus, Shoe, StoreContent, User};
+use app::models::{Category, Order, OrderItem, OrderStatus, PaymentSetting, Shoe, StoreContent, User};
+use laravel::http::client::Attachment;
 use laravel::model::create;
 use laravel::testing::prelude::*;
 
@@ -161,6 +162,66 @@ async fn admin_cancelling_order_restores_shoe_stock(app: Application) -> laravel
 
     let updated_shoe = Shoe::find_or_fail(shoe.id).await?;
     assert_eq!(updated_shoe.stock, 8);
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn admin_can_upload_and_manage_qris_settings(app: Application) -> laravel::Result<()> {
+    app.command("migrate --force").await.assert_successful();
+    let admin = User::factory().admin().create().await?;
+    let customer = User::factory().create().await?;
+
+    app.get("/admin/qris").acting_as(&customer).await.assert_forbidden();
+
+    app.post("/admin/qris")
+        .acting_as(&customer)
+        .attach("qr_image", Attachment::fake_image("qris.png", 300, 300))
+        .form([("merchant_name", "STRIDE"), ("is_active", "true")])
+        .await
+        .assert_forbidden();
+
+    app.get("/admin/qris")
+        .acting_as(&admin)
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .component("Admin/Qris/Index");
+
+    app.post("/admin/qris")
+        .acting_as(&admin)
+        .form([
+            ("merchant_name", "STRIDE OFFICIAL"),
+            ("account_label", "NMID ID10203040"),
+            ("is_active", "true"),
+        ])
+        .await
+        .assert_invalid(&["qr_image"]);
+
+    app.post("/admin/qris")
+        .acting_as(&admin)
+        .attach("qr_image", Attachment::fake_image("qris.png", 400, 400))
+        .form([
+            ("merchant_name", "STRIDE OFFICIAL"),
+            ("account_label", "NMID ID10203040"),
+            ("instructions", "Scan QRIS lalu unggah bukti transfer."),
+            ("is_active", "true"),
+        ])
+        .await
+        .assert_redirect();
+
+    let setting = PaymentSetting::first_where(PaymentSetting::provider.eq("qris"))
+        .await?
+        .expect("qris setting should exist");
+
+    assert_eq!(setting.merchant_name, "STRIDE OFFICIAL");
+    assert!(setting.has_qr_image);
+    assert!(setting.is_active);
+
+    app.get("/payment/qris-image")
+        .await
+        .assert_ok()
+        .assert_header("content-type", "image/png");
 
     Ok(())
 }
